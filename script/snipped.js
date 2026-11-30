@@ -46,6 +46,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     "why-the-gym-became-the-new-boundary-of-the-day",
     "the-distance-between-wanting-and-building",
     "the-end-of-the-software-version",
+    "why-stairs-never-change-their-slope",
   ];
 
   /* =====================================================
