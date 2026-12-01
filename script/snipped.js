@@ -47,6 +47,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     "the-distance-between-wanting-and-building",
     "the-end-of-the-software-version",
     "why-stairs-never-change-their-slope",
+    "are-you-really-living-the-life-you-want",
   ];
 
   /* =====================================================
