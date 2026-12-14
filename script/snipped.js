@@ -49,6 +49,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     "why-stairs-never-change-their-slope",
     "are-you-really-living-the-life-you-want",
     "the-accidental-art-of-the-wet-floor-sign",
+    "what-vibe-coding-reveals-about-software",
   ];
 
   /* =====================================================
