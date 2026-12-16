@@ -180,11 +180,16 @@ document.addEventListener("DOMContentLoaded", async function () {
   };
 
   function updateCategoryLabel(category) {
-    if (!selectedCategory) {
-      return;
+    if (selectedCategory) {
+      selectedCategory.textContent = categoryNames[category] || categoryNames.all;
     }
 
-    selectedCategory.textContent = categoryNames[category] || categoryNames.all;
+    categoryOptions.forEach(function (option) {
+      option.setAttribute(
+        "aria-selected",
+        String(option.dataset.category === category)
+      );
+    });
   }
 
   function openDropdown() {
@@ -231,6 +236,19 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
   });
 
+  document.addEventListener("keydown", function (event) {
+    if (
+      event.key === "Escape" &&
+      categorySelect &&
+      categorySelect.classList.contains("open")
+    ) {
+      closeDropdown();
+      if (categoryButton) {
+        categoryButton.focus();
+      }
+    }
+  });
+
   /* =====================================================
        SET CATEGORY
        ===================================================== */
@@ -270,63 +288,60 @@ document.addEventListener("DOMContentLoaded", async function () {
       return;
     }
 
-    // 3. Scan articles newest first; fetch one by one sequentially
+    // 3. Scan articles newest first in parallel batches while rendering in order
     const candidates = articles.slice().reverse();
+    const BATCH_SIZE = 8;
     let loadedCount = 0;
 
-    for (const slug of candidates) {
-      if (loadedCount >= MAX_ARTICLES) {
-        break;
+    for (let i = 0; i < candidates.length && loadedCount < MAX_ARTICLES; i += BATCH_SIZE) {
+      if (renderId !== currentRenderId) {
+        return;
       }
+
+      const batch = candidates.slice(i, i + BATCH_SIZE);
+      const batchResults = await Promise.all(batch.map(fetchArticle));
 
       if (renderId !== currentRenderId) {
         return;
       }
 
-      // Sequential fetch: wait for current fetch to respond before moving on
-      const article = await fetchArticle(slug);
-
-      if (renderId !== currentRenderId) {
-        return;
-      }
-
-      if (!article) {
-        continue;
-      }
-
-      // Check category match
-      const matchesCategory =
-        currentCategory === "all" ||
-        (article.category &&
-          normalizeCategory(article.category) === currentCategory);
-
-      if (!matchesCategory) {
-        continue;
-      }
-
-      // Replace the respective skeleton placeholder
-      const placeholder = holder.querySelector(
-        `.snipped-skeleton[data-index="${loadedCount}"]`
-      );
-
-      if (placeholder && placeholder.parentNode === holder) {
-        const temp = document.createElement("div");
-        temp.innerHTML = template(article).trim();
-        const snippet = temp.firstElementChild;
-
-        if (snippet) {
-          snippet.classList.add("snipped-loaded");
-          snippet.style.cursor = "pointer";
-
-          snippet.addEventListener("click", function () {
-            window.location.href = `/articles/${article.slug}/`;
-          });
-
-          holder.replaceChild(snippet, placeholder);
+      for (const article of batchResults) {
+        if (loadedCount >= MAX_ARTICLES) {
+          break;
         }
-      }
 
-      loadedCount++;
+        if (!article) {
+          continue;
+        }
+
+        // Check category match
+        const matchesCategory =
+          currentCategory === "all" ||
+          (article.category &&
+            normalizeCategory(article.category) === currentCategory);
+
+        if (!matchesCategory) {
+          continue;
+        }
+
+        // Replace the respective skeleton placeholder
+        const placeholder = holder.querySelector(
+          `.snipped-skeleton[data-index="${loadedCount}"]`
+        );
+
+        if (placeholder && placeholder.parentNode === holder) {
+          const temp = document.createElement("div");
+          temp.innerHTML = template(article).trim();
+          const snippet = temp.firstElementChild;
+
+          if (snippet) {
+            snippet.classList.add("snipped-loaded");
+            holder.replaceChild(snippet, placeholder);
+          }
+        }
+
+        loadedCount++;
+      }
     }
 
     if (renderId !== currentRenderId) {
@@ -423,45 +438,23 @@ document.addEventListener("DOMContentLoaded", async function () {
 
   function extractArticleData(source) {
     try {
-      const declaration = "const article =";
-      const start = source.indexOf(declaration);
+      let articleData = null;
 
-      if (start === -1) {
-        console.error("const article = not found");
+      const fakeDoc = {
+        addEventListener: (event, cb) => cb(),
+      };
+      const fakeLoadArticle = (art) => {
+        articleData = art;
+      };
+
+      new Function("document", "loadArticle", source)(fakeDoc, fakeLoadArticle);
+
+      if (!articleData) {
+        console.error("Article data not loaded");
         return null;
       }
 
-      const objectStart = source.indexOf("{", start);
-
-      if (objectStart === -1) {
-        return null;
-      }
-
-      let depth = 0;
-      let objectEnd = -1;
-
-      for (let i = objectStart; i < source.length; i++) {
-        const char = source[i];
-
-        if (char === "{") {
-          depth++;
-        } else if (char === "}") {
-          depth--;
-
-          if (depth === 0) {
-            objectEnd = i;
-            break;
-          }
-        }
-      }
-
-      if (objectEnd === -1) {
-        console.error("Could not find end of article object");
-        return null;
-      }
-
-      const objectSource = source.substring(objectStart, objectEnd + 1);
-      return new Function(`return (${objectSource});`)();
+      return articleData;
     } catch (error) {
       console.error("Unable to extract article data:", error);
       return null;

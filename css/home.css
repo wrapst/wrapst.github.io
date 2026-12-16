@@ -14,6 +14,7 @@
 
 .hero img {
   width: 100%;
+  height: auto;
   max-width: 640px;
   min-width: 400px;
   z-index: -1;
@@ -38,6 +39,7 @@
 
 .categories img {
   width: 400px;
+  height: auto;
 }
 
 .phrase {
@@ -82,16 +84,11 @@
 
 .bullet-container img {
   width: 100%;
+  height: auto;
   max-width: 440px;
   min-width: 400px;
   z-index: -1;
   padding: 0 100px;
-}
-
-.bullet-container .text {
-  align-items: flex-start;
-  width: 560px;
-  gap: 30px;
 }
 
 .cta {
@@ -170,7 +167,8 @@
 }
 
 @media (max-width: 700px){
-  h1{
+  h1,
+  .display-heading{
     font-size: 42px;
     line-height: 1.15;
     text-align: center;
@@ -184,15 +182,6 @@
   p.quote{
     font-size: 20px;
     line-height: 1.5;
-  }
-
-  button.primary,
-  button.secondary{
-    width: 100%;
-    max-width: 280px;
-    height: 52px;
-    font-size: 19px;
-    line-height: 24px;
   }
 
   .hero,

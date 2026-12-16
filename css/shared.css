@@ -12,6 +12,22 @@ body {
   overflow-x: hidden;
 }
 
+.page-main {
+  width: 100%;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .flex {
   display: flex;
   align-items: center;
@@ -33,19 +49,21 @@ body {
 .spacer-small {
   height: 50px;
 }
+
 .spacer-ultra-small {
   height: 10px;
 }
 
 #navbar {
   width: 100%;
+  min-height: 116px;
   padding: 30px 40px;
   box-sizing: border-box;
+}
 
-  .site-navbar {
-    width: 100%;
-    justify-content: space-between;
-  }
+#navbar .site-navbar {
+  width: 100%;
+  justify-content: space-between;
 }
 
 /* =====================================================
@@ -83,7 +101,6 @@ body {
 .logo-text-wrapper {
   display: inline-flex;
   align-items: center;
-  /* overflow: hidden; */
   max-width: 260px;
   margin-left: 14px;
   opacity: 1;
@@ -164,7 +181,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .logo-text-wrapper,
   .nav-brand .logo-text,
   .nav-brand .img-logo {
@@ -177,20 +193,20 @@ body {
   width: 100%;
   padding: 30px 40px;
   box-sizing: border-box;
+}
 
-  .line {
-    width: 900px;
-    height: 1px;
-    background: rgba(0, 0, 0, 0.4);
-  }
+#footer .line {
+  width: 900px;
+  height: 1px;
+  background: var(--color-muted-40);
+}
 
-  div {
-    gap: 40px;
-  }
+#footer .site-footer {
+  gap: 40px;
+}
 
-  div div {
-    gap: 50px;
-  }
+#footer .footer-links {
+  gap: 50px;
 }
 
 /* Responsive layout: desktop rules above stay unchanged. */
@@ -200,15 +216,16 @@ body {
   }
 
   #navbar {
+    min-height: 104px;
     padding: 24px 28px;
   }
 
   #footer {
     padding: 24px 28px;
+  }
 
-    .line {
-      width: min(900px, 100%);
-    }
+  #footer .line {
+    width: min(900px, 100%);
   }
 }
 
@@ -218,20 +235,21 @@ body {
   }
 
   #navbar {
+    min-height: 80px;
     padding: 20px;
+  }
 
-    .logo {
-      font-size: 34px;
-      line-height: 40px;
-    }
+  #navbar .logo {
+    font-size: 34px;
+    line-height: 40px;
+  }
 
-    .img-logo {
-      height: 36px;
-    }
+  #navbar .img-logo {
+    height: 36px;
+  }
 
-    .logo-text-wrapper {
-      margin-left: 4px;
-    }
+  #navbar .logo-text-wrapper {
+    margin-left: 4px;
   }
 
   .nav-brand:hover .logo-text-wrapper,
@@ -242,31 +260,23 @@ body {
   #footer {
     padding: 20px;
     gap: 24px;
+  }
 
-    div {
-      gap: 16px;
-      flex-wrap: wrap;
-    }
+  #footer .site-footer,
+  #footer .footer-links {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
 
-    div div {
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    h2 {
-      font-size: 14px;
-      line-height: 18px;
-    }
+  #footer .ui-heading {
+    font-size: 14px;
+    line-height: 18px;
   }
 }
 
 /* =========================
    SIDE MENU
    ========================= */
-
-.site-navbar {
-  width: 100%;
-}
 
 .navbar-spacer {
   width: 30px;
@@ -322,7 +332,7 @@ body {
   box-sizing: border-box;
   padding: 26px 30px 30px;
 
-  background: #ffffff;
+  background: var(--color-white);
   border-right: 1px solid rgba(0, 0, 0, 0.18);
 
   display: flex;
@@ -342,10 +352,10 @@ body {
   justify-content: space-between;
   margin-bottom: 24px;
 
-  font-family: "SansSerif";
+  font-family: var(--font-sans);
   font-size: 22px;
   line-height: 28px;
-  color: #000000;
+  color: var(--color-black);
 }
 
 #menu-close {
@@ -376,10 +386,10 @@ body {
   padding: 13px 0;
   border-top: 1px solid rgba(0, 0, 0, 0.14);
 
-  font-family: "SansSerif";
+  font-family: var(--font-sans);
   font-size: 18px;
   line-height: 26px;
-  color: #000000;
+  color: var(--color-black);
 }
 
 .side-menu-links a:last-child {
@@ -412,7 +422,7 @@ body {
 }
 
 .side-menu-social a:hover {
-  color: #000000;
+  color: var(--color-black);
 }
 
 body.menu-open {
@@ -443,18 +453,20 @@ body.menu-open {
   }
 
   #navbar {
-    .logo {
-      font-size: 28px;
-      line-height: 34px;
-    }
+    min-height: 74px;
+  }
 
-    .img-logo {
-      height: 32px;
-    }
+  #navbar .logo {
+    font-size: 28px;
+    line-height: 34px;
+  }
 
-    .logo-text-wrapper {
-      margin-left: 4px;
-    }
+  #navbar .img-logo {
+    height: 32px;
+  }
+
+  #navbar .logo-text-wrapper {
+    margin-left: 4px;
   }
 
   .nav-brand:hover .logo-text-wrapper,

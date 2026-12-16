@@ -1,94 +1,90 @@
-h1 {
-  font-family: "SansSerif";
+:root {
+  --font-sans: "SansSerif", sans-serif;
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-muted-60: rgba(0, 0, 0, 0.6);
+  --color-muted-40: rgba(0, 0, 0, 0.4);
+}
+
+h1,
+.display-heading {
+  font-family: var(--font-sans);
   font-style: normal;
   font-weight: 400;
   font-size: 72px;
   line-height: 84px;
-  color: #000000;
+  color: var(--color-black);
 }
 
 span.logo {
-  font-family: "SansSerif";
+  font-family: var(--font-sans);
   font-style: italic;
   font-weight: 700;
   font-size: 48px;
   line-height: 56px;
-  color: #000000;
+  color: var(--color-black);
 }
 
-h2 {
-  font-family: "SansSerif";
+h2,
+.ui-heading {
+  font-family: var(--font-sans);
   font-style: normal;
   font-weight: 400;
   font-size: 20px;
   line-height: 23px;
   letter-spacing: 0.2px;
   text-align: center;
+  text-indent: 0;
 }
 
-h2.transparent {
-  color: rgba(0, 0, 0, 0.4);
+.display-heading {
+  letter-spacing: normal;
+  text-align: inherit;
+}
+
+h2.transparent,
+.ui-heading.transparent {
+  color: var(--color-muted-40);
 }
 
 h3 {
-  font-family: "SansSerif";
+  font-family: var(--font-sans);
   font-style: normal;
   font-weight: 700;
   font-size: 24px;
   line-height: 28px;
   letter-spacing: 0.2px;
-  color: #000000;
-}
-
-h3.transparent {
-  color: rgba(0, 0, 0, 0.4);
-}
-
-h3.fine {
-  font-weight: 400;
+  color: var(--color-black);
 }
 
 p {
-  font-family: "SansSerif";
+  font-family: var(--font-sans);
   font-style: normal;
   font-weight: 400;
   font-size: 21px;
   line-height: 160%;
   letter-spacing: 0.2px;
   text-indent: 15px;
-  color: #000000;
+  color: var(--color-black);
 }
 
 p.bold {
-  font-family: "SansSerif";
-  font-style: normal;
   font-weight: 600;
-  font-size: 21px;
-  line-height: 160%;
-  letter-spacing: 0.2px;
-  text-indent: 15px;
-  color: #000000;
 }
 
 p.home {
-  font-family: "SansSerif";
-  font-style: normal;
-  font-weight: 400;
   font-size: 20px;
   line-height: 150%;
-  letter-spacing: 0.2px;
-  text-indent: 0px;
-  color: rgba(0, 0, 0, 0.6);
+  text-indent: 0;
+  color: var(--color-muted-60);
 }
 
 p.quote {
-  font-family: "SansSerif";
   font-style: italic;
-  font-weight: 400;
   font-size: 24px;
-  line-height: 160%;
+  letter-spacing: normal;
+  text-indent: 0;
   text-align: center;
-  color: #000000;
 }
 
 a {
@@ -104,74 +100,58 @@ a:active {
   color: inherit;
 }
 
-a.primary {
-  height: 60px;
-  width: 200px;
-  box-sizing: border-box;
-
-  background: #ffffff;
-  border: 1px solid #000000;
-
-  font-family: "SansSerif";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 24px;
-  line-height: 28px;
-  letter-spacing: 0.2px;
-
-  color: #000000;
-  cursor: pointer;
-}
-
+a.primary,
 a.secondary {
   height: 60px;
   width: 200px;
   box-sizing: border-box;
-
-  background: #ffffff;
-  border: none;
-
-  font-family: "SansSerif";
+  background: var(--color-white);
+  font-family: var(--font-sans);
   font-style: normal;
   font-weight: 400;
   font-size: 24px;
   line-height: 28px;
   letter-spacing: 0.2px;
-  text-decoration-line: underline;
-  text-decoration-thickness: 1.2%;
-  color: #000000;
+  color: var(--color-black);
   cursor: pointer;
 }
 
-h5 {
-  font-family: "SansSerif";
+a.primary {
+  border: 1px solid var(--color-black);
+}
+
+a.secondary {
+  border: none;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1.2%;
+}
+
+h5,
+.side-menu-title {
+  font-family: var(--font-sans);
   font-style: normal;
   font-weight: 400;
   font-size: 28px;
   line-height: 33px;
   letter-spacing: 0.2px;
-  color: #000000;
+  color: var(--color-black);
 }
 
-h5.transparent{
-  color: rgba(0, 0, 0, 0.4);
+h5.transparent {
+  color: var(--color-muted-40);
 }
 
-h5.bold{
-  font-weight: 800;
-}
-
-h6 {
-  font-family: "SansSerif";
+h6,
+.side-menu-link-label {
+  font-family: var(--font-sans);
   font-style: normal;
   font-weight: 400;
   font-size: 24px;
   line-height: 28px;
   letter-spacing: 0.2px;
-
-  color: rgba(0, 0, 0, 0.6);
+  color: var(--color-muted-60);
 }
 
 h6.black {
-  color: rgba(0, 0, 0, 1);
+  color: var(--color-black);
 }

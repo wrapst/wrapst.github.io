@@ -14,6 +14,7 @@
 
 .hero img {
   width: 100%;
+  height: auto;
   max-width: 640px;
   min-width: 400px;
   z-index: -1;
@@ -25,21 +26,13 @@
 }
 
 @media (max-width: 1024px) {
-  .hero,
-  .categories,
-  .phrase,
-  .bullet-container,
-  .cta {
+  .hero {
     padding-left: 28px;
     padding-right: 28px;
-  }
-
-  .hero {
     gap: 30px;
   }
 
-  .hero .text,
-  .bullet-container .text {
+  .hero .text {
     width: min(560px, 100%);
   }
 
@@ -62,24 +55,10 @@
     line-height: 1.6;
   }
 
-  button.primary,
-  button.secondary {
-    width: 100%;
-    max-width: 280px;
-    height: 52px;
-    font-size: 19px;
-    line-height: 24px;
-  }
-
-  .hero {
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-
   .hero {
     flex-direction: column-reverse;
     gap: 24px;
-    padding-top: 40px;
+    padding: 40px 20px 0;
   }
 
   .hero .text {

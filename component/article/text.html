@@ -2,7 +2,7 @@
 
     ${obj.paragraphs.map(paragraph => `
 
-    <p class="${paragraph.bold ? " bold" : "" }">
+    <p${paragraph.bold ? ' class="bold"' : ""}>
         ${paragraph.content}
     </p>
 

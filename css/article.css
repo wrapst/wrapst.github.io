@@ -77,20 +77,10 @@
 
 .suggested .holder .card:hover img {
   opacity: 0.88;
-  /* transform: scale(1.03); */
 }
 
 .suggested h6 {
   padding-top: 10px;
-  width: 100%;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  text-align: left;
-}
-
-.suggested p {
   width: 100%;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -244,12 +234,6 @@
     padding-top: 8px;
     -webkit-line-clamp: 2;
   }
-
-  .suggested p {
-    font-size: 12px;
-    line-height: 16px;
-    padding-top: 4px;
-  }
 }
 
 @media (max-width: 420px) {
@@ -322,11 +306,5 @@
     line-height: 15px;
     padding-top: 6px;
     -webkit-line-clamp: 2;
-  }
-
-  .suggested p {
-    font-size: 11px;
-    line-height: 14px;
-    padding-top: 4px;
   }
 }

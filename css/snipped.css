@@ -4,10 +4,6 @@
   gap: 20px;
 }
 
-.hero h1 {
-  width: 100%;
-}
-
 .hero .cat {
   position: relative;
   flex: 1;
@@ -24,12 +20,17 @@
   );
 }
 
-.hero .cat h5 {
+.hero .cat .cat-title {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 28px;
+  line-height: 33px;
+  letter-spacing: 0.2px;
   font-weight: 800;
   position: absolute;
   bottom: 20px;
   left: 20px;
-  color: #fff;
+  color: var(--color-white);
 }
 
 .hero .cat-holder {
@@ -163,9 +164,6 @@
   height: 24px;
   width: 380px;
   max-width: 85%;
-}
-
-.snipped-holder .snipped.snipped-skeleton .skeleton-desc {
 }
 
 .snipped-holder .snipped.snipped-skeleton .skeleton-desc-1 {
@@ -311,7 +309,7 @@
   cursor: pointer;
 }
 
-.category-options button h2 {
+.category-options button .ui-heading {
   text-align: left;
 }
 
@@ -344,10 +342,6 @@
   }
 } /* ========================================================= MOBILE 700px ========================================================= */
 @media (max-width: 700px) {
-  h1 {
-    font-size: 42px;
-    line-height: 1.15;
-  }
   /* Page spacing. */
   .hero,
   .list {
@@ -374,7 +368,7 @@
   .hero .cat-holder:has(.cat:hover) .cat:hover {
     flex: 1;
   } /* Category labels. */
-  .hero .cat h5 {
+  .hero .cat .cat-title {
     bottom: 12px;
     left: 12px;
     font-size: 16px;
@@ -470,7 +464,7 @@
   .hero .cat img {
     height: 230px;
   }
-  .hero .cat h5 {
+  .hero .cat .cat-title {
     bottom: 9px;
     left: 9px;
     font-size: 14px;

@@ -29,8 +29,8 @@
         content="Thoughtful, clear and visually focused stories about design, technology and lifestyle." />
     <meta property="og:url" content="https://wrapst.com/" />
     <meta property="og:image" content="https://wrapst.com/img/home/hero-image.webp" />
-    <meta property="og:image:width" content="750" />
-    <meta property="og:image:height" content="750" />
+    <meta property="og:image:width" content="2000" />
+    <meta property="og:image:height" content="2000" />
     <meta property="og:image:alt" content="Minimalist chair and interior design scene representing Wrapst" />
     <meta property="og:locale" content="en_US" />
 
@@ -60,7 +60,7 @@
           "url": "https://wrapst.com/",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://wrapst.com/img/favicon.png"
+            "url": "https://wrapst.com/svg/favicon-black.svg"
           }
         },
         {
@@ -81,102 +81,104 @@
 
     <div id="navbar"></div>
 
-    <div class="flex row hero">
-        <div class="flex column text">
-            <h1>What's trending?</h1>
-            <p class="home">Thoughtful, clear, and visually focused stories exploring design, technology, science, and
-                modern culture. We uncover the ideas, objects, and hidden systems shaping our everyday world.</p>
-            <div class="flex row btn-container">
-                <a href="/#discover-wrapst" class="flex primary">Learn more</a>
-                <a href="mailto:contact.wrapst@gmail.com" class="flex secondary">Get in touch</a>
-            </div>
-        </div>
-        <div class="flex image">
-            <img src="/img/home/hero-image.webp" alt="Minimalist chair in a modern interior" fetchpriority="high">
-        </div>
-    </div>
-
-    <div class="spacer"></div>
-
-    <div class="flex column categories">
-        <h1>Top categories</h1>
-        <div class="flex row card-holder">
-            <div class="flex column card">
-                <img src="/img/home/design-category-image.webp"
-                    alt="Minimalist design object representing the Design category" loading="lazy">
-                <a href="/articles/" class="flex primary">Design</a>
-            </div>
-            <div class="flex column card">
-                <img src="/img/home/tech-category-image.webp"
-                    alt="Minimalist technology object representing the Tech category" loading="lazy">
-                <a href="/articles/" class="flex primary">Tech</a>
-            </div>
-            <div class="flex column card">
-                <img src="/img/home/lifestyle-category-image.webp"
-                    alt="Minimalist lifestyle object representing the Lifestyle category" loading="lazy">
-                <a href="/articles/" class="flex primary">Lifestyle</a>
-            </div>
-        </div>
-    </div>
-
-    <div class="spacer"></div>
-
-    <div class="flex column phrase">
-        <div class="flex column wrapper">
-            <p class="quote">"Imagination is more important than knowledge. For knowledge is limited, whereas
-                imagination
-                embraces the entire world."</p>
-            <div class="line"></div>
-        </div>
-    </div>
-
-    <div class="spacer"></div>
-
-    <div class="flex column bullet-container">
-        <div class="flex row bullet" id="discover-wrapst">
+    <main class="flex column page-main">
+        <div class="flex row hero">
             <div class="flex column text">
-                <h1>Beyond the surface</h1>
-                <p class="home">We look past fleeting trends and superficial headlines to explore how things work, why
-                    they exist, and how they shape our everyday lives. From the physical infrastructure of the internet
-                    to the quiet brilliance of everyday objects, each story offers depth, clarity, and perspective.</p>
+                <h1>What's trending?</h1>
+                <p class="home">Thoughtful, clear, and visually focused stories exploring design, technology, science, and
+                    modern culture. We uncover the ideas, objects, and hidden systems shaping our everyday world.</p>
                 <div class="flex row btn-container">
-                    <a href="/articles/" class="flex primary">Explore</a>
+                    <a href="/#discover-wrapst" class="flex primary">Learn more</a>
                     <a href="mailto:contact.wrapst@gmail.com" class="flex secondary">Get in touch</a>
                 </div>
             </div>
-            <img src="/img/home/glasses-bullet-image.webp" alt="Minimalist pair of glasses illustrating everyday design"
-                loading="lazy">
+            <div class="flex image">
+                <img src="/img/home/hero-image.webp" alt="Minimalist chair in a modern interior" width="2000" height="2000" fetchpriority="high">
+            </div>
         </div>
-        <div class="flex row bullet">
-            <img src="/img/home/lamp-bullet-image.webp" alt="Minimalist table lamp illustrating thoughtful design"
-                loading="lazy">
+
+        <div class="spacer"></div>
+
+        <div class="flex column categories">
+            <h2 class="display-heading">Top categories</h2>
+            <div class="flex row card-holder">
+                <div class="flex column card">
+                    <img src="/img/home/design-category-image.webp"
+                        alt="Minimalist design object representing the Design category" width="2000" height="2000" loading="lazy" decoding="async">
+                    <a href="/articles/?category=design" class="flex primary">Design</a>
+                </div>
+                <div class="flex column card">
+                    <img src="/img/home/tech-category-image.webp"
+                        alt="Minimalist technology object representing the Tech category" width="2000" height="2000" loading="lazy" decoding="async">
+                    <a href="/articles/?category=tech" class="flex primary">Tech</a>
+                </div>
+                <div class="flex column card">
+                    <img src="/img/home/lifestyle-category-image.webp"
+                        alt="Minimalist lifestyle object representing the Lifestyle category" width="2000" height="2000" loading="lazy" decoding="async">
+                    <a href="/articles/?category=lifestyle" class="flex primary">Lifestyle</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <div class="flex column phrase">
+            <div class="flex column wrapper">
+                <p class="quote">"Imagination is more important than knowledge. For knowledge is limited, whereas
+                    imagination
+                    embraces the entire world."</p>
+                <div class="line" aria-hidden="true"></div>
+            </div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <div class="flex column bullet-container">
+            <div class="flex row bullet" id="discover-wrapst">
+                <div class="flex column text">
+                    <h2 class="display-heading">Beyond the surface</h2>
+                    <p class="home">We look past fleeting trends and superficial headlines to explore how things work, why
+                        they exist, and how they shape our everyday lives. From the physical infrastructure of the internet
+                        to the quiet brilliance of everyday objects, each story offers depth, clarity, and perspective.</p>
+                    <div class="flex row btn-container">
+                        <a href="/articles/" class="flex primary">Explore</a>
+                        <a href="mailto:contact.wrapst@gmail.com" class="flex secondary">Get in touch</a>
+                    </div>
+                </div>
+                <img src="/img/home/glasses-bullet-image.webp" alt="Minimalist pair of glasses illustrating everyday design"
+                    width="2000" height="1059" loading="lazy" decoding="async">
+            </div>
+            <div class="flex row bullet">
+                <img src="/img/home/lamp-bullet-image.webp" alt="Minimalist table lamp illustrating thoughtful design"
+                    width="2000" height="1590" loading="lazy" decoding="async">
+                <div class="flex column text">
+                    <h2 class="display-heading">Designed for curiosity</h2>
+                    <p class="home">Wrapst was created as a quiet space for curious minds. We believe that thoughtful
+                        writing and minimalist aesthetics should go hand in hand, unfolding complex ideas, timeless design
+                        principles, and cultural phenomena with visual elegance and clarity.</p>
+                    <div class="flex row btn-container">
+                        <a href="/articles/" class="flex primary">Browse all</a>
+                        <a href="mailto:contact.wrapst@gmail.com" class="flex secondary">Get in touch</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <div class="flex cta">
             <div class="flex column text">
-                <h1>Designed for curiosity</h1>
-                <p class="home">Wrapst was created as a quiet space for curious minds. We believe that thoughtful
-                    writing and minimalist aesthetics should go hand in hand, unfolding complex ideas, timeless design
-                    principles, and cultural phenomena with visual elegance and clarity.</p>
+                <h2 class="display-heading">Ready to explore?</h2>
+                <p class="home">Dive into our curated collection of essays across design, technology, science, and
+                    lifestyle. Have an idea, a question, or a story you'd like us to investigate? Reach out and start a
+                    conversation.</p>
                 <div class="flex row btn-container">
-                    <a href="/articles/" class="flex primary">Browse all</a>
+                    <a href="/articles/" class="flex primary">Read stories</a>
                     <a href="mailto:contact.wrapst@gmail.com" class="flex secondary">Get in touch</a>
                 </div>
             </div>
         </div>
-    </div>
-
-    <div class="spacer"></div>
-
-    <div class="flex cta">
-        <div class="flex column text">
-            <h1>Ready to explore?</h1>
-            <p class="home">Dive into our curated collection of essays across design, technology, science, and
-                lifestyle. Have an idea, a question, or a story you'd like us to investigate? Reach out and start a
-                conversation.</p>
-            <div class="flex row btn-container">
-                <a href="/articles/" class="flex primary">Read stories</a>
-                <a href="mailto:contact.wrapst@gmail.com" class="flex secondary">Get in touch</a>
-            </div>
-        </div>
-    </div>
+    </main>
 
     <div class="spacer"></div>
 
