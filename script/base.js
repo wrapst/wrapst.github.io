@@ -75,8 +75,30 @@ function initNavbarAnimation() {
   const brand = document.querySelector(".nav-brand");
   if (!brand) return;
 
+  const textEl = brand.querySelector(".logo-text");
   let hasCollapsed = false;
   let timer = null;
+
+  function syncBrandWidth() {
+    if (!textEl) return;
+    const width = Math.ceil(textEl.scrollWidth);
+    if (width > 0) {
+      brand.style.setProperty("--brand-text-width", `${width}px`);
+    }
+  }
+
+  syncBrandWidth();
+  document.fonts?.ready?.then(syncBrandWidth);
+  window.addEventListener("resize", syncBrandWidth, { passive: true });
+
+  const scheduleReady =
+    typeof window.requestAnimationFrame === "function"
+      ? window.requestAnimationFrame.bind(window)
+      : (cb) => setTimeout(cb, 0);
+
+  scheduleReady(() => {
+    brand.classList.add("is-ready");
+  });
 
   function onScroll() {
     if (window.scrollY > 30 && !hasCollapsed) {
@@ -91,16 +113,17 @@ function initNavbarAnimation() {
     clearTimeout(timer);
     window.removeEventListener("scroll", onScroll);
 
+    syncBrandWidth();
     brand.classList.add("animating");
     brand.classList.add("collapsed");
 
     setTimeout(() => {
       brand.classList.remove("animating");
-    }, 1400);
+    }, 950);
   }
 
   // Allow the visitor to view the brand for a moment, then absorb it into the logo
-  timer = setTimeout(collapseBrand, 1400);
+  timer = setTimeout(collapseBrand, 1350);
 
   // If user scrolls before timer fires, collapse immediately once past threshold
   window.addEventListener("scroll", onScroll, { passive: true });
