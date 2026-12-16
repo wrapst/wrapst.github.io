@@ -52,6 +52,8 @@ document.addEventListener("DOMContentLoaded", async function () {
     "what-vibe-coding-reveals-about-software",
   ];
 
+  window.WRAPST_ARTICLES = articles;
+
   /* =====================================================
        ARTICLE CACHE & FETCHER
        ===================================================== */
@@ -163,90 +165,30 @@ document.addEventListener("DOMContentLoaded", async function () {
   let currentRenderId = 0;
 
   /* =====================================================
-       DROPDOWN
+       CATEGORY FILTER BUTTONS
        ===================================================== */
 
-  const categorySelect = document.querySelector(".category-select");
-  const categoryButton = document.getElementById("category-select-button");
-  const selectedCategory = document.getElementById("selected-category");
-  const categoryOptions = document.querySelectorAll(".category-options button");
+  const categoryButtons = document.querySelectorAll(
+    ".category-filters button[data-category]"
+  );
 
-  const categoryNames = {
-    all: "Category: All",
-    tech: "Category: Tech",
-    design: "Category: Design",
-    science: "Category: Science",
-    lifestyle: "Category: Lifestyle",
-  };
-
-  function updateCategoryLabel(category) {
-    if (selectedCategory) {
-      selectedCategory.textContent = categoryNames[category] || categoryNames.all;
-    }
-
-    categoryOptions.forEach(function (option) {
-      option.setAttribute(
-        "aria-selected",
-        String(option.dataset.category === category)
+  function updateCategoryButtons(category) {
+    categoryButtons.forEach(function (button) {
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.category === category)
       );
     });
   }
 
-  function openDropdown() {
-    if (!categorySelect) {
-      return;
-    }
-
-    categorySelect.classList.add("open");
-    categoryButton.setAttribute("aria-expanded", "true");
-  }
-
-  function closeDropdown() {
-    if (!categorySelect) {
-      return;
-    }
-
-    categorySelect.classList.remove("open");
-    categoryButton.setAttribute("aria-expanded", "false");
-  }
-
-  if (categoryButton) {
-    categoryButton.addEventListener("click", function () {
-      const isOpen = categorySelect.classList.contains("open");
-
-      if (isOpen) {
-        closeDropdown();
-      } else {
-        openDropdown();
-      }
-    });
-  }
-
-  categoryOptions.forEach(function (option) {
-    option.addEventListener("click", function () {
+  categoryButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
       const category = this.dataset.category;
-      setCategory(category);
-      closeDropdown();
-    });
-  });
-
-  document.addEventListener("click", function (event) {
-    if (categorySelect && !categorySelect.contains(event.target)) {
-      closeDropdown();
-    }
-  });
-
-  document.addEventListener("keydown", function (event) {
-    if (
-      event.key === "Escape" &&
-      categorySelect &&
-      categorySelect.classList.contains("open")
-    ) {
-      closeDropdown();
-      if (categoryButton) {
-        categoryButton.focus();
+      if (!category) {
+        return;
       }
-    }
+      setCategory(category);
+    });
   });
 
   /* =====================================================
@@ -263,7 +205,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     window.history.pushState({}, "", newUrl);
 
-    updateCategoryLabel(currentCategory);
+    updateCategoryButtons(currentCategory);
     await renderArticles();
   }
 
@@ -393,7 +335,7 @@ document.addEventListener("DOMContentLoaded", async function () {
   window.addEventListener("popstate", async function () {
     const p = new URLSearchParams(window.location.search);
     currentCategory = normalizeCategory(p.get("category") || "all");
-    updateCategoryLabel(currentCategory);
+    updateCategoryButtons(currentCategory);
     await renderArticles();
   });
 
@@ -401,7 +343,7 @@ document.addEventListener("DOMContentLoaded", async function () {
        INITIAL RENDER
        ===================================================== */
 
-  updateCategoryLabel(currentCategory);
+  updateCategoryButtons(currentCategory);
   await renderArticles();
 
   /* =====================================================

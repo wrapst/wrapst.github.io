@@ -113,40 +113,14 @@
 
         <section class="flex column list" aria-labelledby="articles-heading">
             <div class="flex row headings" id="headings">
-                <h2 id="articles-heading">Articles:</h2>
+                <h2 id="articles-heading">Articles</h2>
 
-                <div class="category-select">
-                    <button type="button" class="category-select-button" id="category-select-button"
-                        aria-haspopup="listbox" aria-expanded="false" aria-controls="category-options">
-                        <span id="selected-category" class="ui-heading transparent">Category: All</span>
-                        <span class="flex category-arrow" aria-hidden="true">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path d="M19.92 8.95001L13.4 15.47C12.63 16.24 11.37 16.24 10.6 15.47L4.07996 8.95001"
-                                    stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10"
-                                    stroke-linecap="round" stroke-linejoin="round" />
-                            </svg>
-                        </span>
-                    </button>
-
-                    <div class="category-options" id="category-options" role="listbox"
-                        aria-label="Select article category">
-                        <button type="button" role="option" data-category="all" aria-selected="true">
-                            <span class="ui-heading transparent">All</span>
-                        </button>
-                        <button type="button" role="option" data-category="tech" aria-selected="false">
-                            <span class="ui-heading transparent">Tech</span>
-                        </button>
-                        <button type="button" role="option" data-category="design" aria-selected="false">
-                            <span class="ui-heading transparent">Design</span>
-                        </button>
-                        <button type="button" role="option" data-category="science" aria-selected="false">
-                            <span class="ui-heading transparent">Science</span>
-                        </button>
-                        <button type="button" role="option" data-category="lifestyle" aria-selected="false">
-                            <span class="ui-heading transparent">Lifestyle</span>
-                        </button>
-                    </div>
+                <div class="category-filters" role="group" aria-label="Filter articles by category">
+                    <button type="button" data-category="all" aria-pressed="true">All</button>
+                    <button type="button" data-category="tech" aria-pressed="false">Tech</button>
+                    <button type="button" data-category="design" aria-pressed="false">Design</button>
+                    <button type="button" data-category="science" aria-pressed="false">Science</button>
+                    <button type="button" data-category="lifestyle" aria-pressed="false">Lifestyle</button>
                 </div>
             </div>
 

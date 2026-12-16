@@ -20,7 +20,12 @@
         </div>
     </a>
 
-    <span class="navbar-spacer" aria-hidden="true"></span>
+    <button id="search-open" class="menu-button search-button" type="button" aria-label="Search articles" aria-haspopup="dialog" aria-controls="search-dialog">
+        <svg class="menu-icon" viewBox="0 0 30 30" fill="none" aria-hidden="true" focusable="false">
+            <path d="M14.375 27.1875C7.3125 27.1875 1.5625 21.4375 1.5625 14.375C1.5625 7.3125 7.3125 1.5625 14.375 1.5625C21.4375 1.5625 27.1875 7.3125 27.1875 14.375C27.1875 21.4375 21.4375 27.1875 14.375 27.1875ZM14.375 3.4375C8.3375 3.4375 3.4375 8.35 3.4375 14.375C3.4375 20.4 8.3375 25.3125 14.375 25.3125C20.4125 25.3125 25.3125 20.4 25.3125 14.375C25.3125 8.35 20.4125 3.4375 14.375 3.4375Z" fill="#292D32" />
+            <path d="M27.5 28.4375C27.2625 28.4375 27.025 28.35 26.8375 28.1625L24.3375 25.6625C23.975 25.3 23.975 24.7 24.3375 24.3375C24.7 23.975 25.3001 23.975 25.6626 24.3375L28.1626 26.8375C28.5251 27.2 28.5251 27.8 28.1626 28.1625C27.9751 28.35 27.7375 28.4375 27.5 28.4375Z" fill="#292D32" />
+        </svg>
+    </button>
 </header>
 
 <div id="menu-overlay" aria-hidden="true"></div>
@@ -101,3 +106,44 @@
         </a>
     </div> -->
 </aside>
+
+<dialog id="search-dialog" class="search-dialog" closedby="any" aria-labelledby="search-dialog-title">
+    <h1 id="search-dialog-title" class="sr-only">Search articles</h1>
+
+    <form id="search-form" class="search-form" role="search">
+        <svg class="search-form-icon" width="20" height="20" viewBox="0 0 30 30" fill="none" aria-hidden="true" focusable="false">
+            <path d="M14.375 27.1875C7.3125 27.1875 1.5625 21.4375 1.5625 14.375C1.5625 7.3125 7.3125 1.5625 14.375 1.5625C21.4375 1.5625 27.1875 7.3125 27.1875 14.375C27.1875 21.4375 21.4375 27.1875 14.375 27.1875ZM14.375 3.4375C8.3375 3.4375 3.4375 8.35 3.4375 14.375C3.4375 20.4 8.3375 25.3125 14.375 25.3125C20.4125 25.3125 25.3125 20.4 25.3125 14.375C25.3125 8.35 20.4125 3.4375 14.375 3.4375Z" fill="currentColor" />
+            <path d="M27.5 28.4375C27.2625 28.4375 27.025 28.35 26.8375 28.1625L24.3375 25.6625C23.975 25.3 23.975 24.7 24.3375 24.3375C24.7 23.975 25.3001 23.975 25.6626 24.3375L28.1626 26.8375C28.5251 27.2 28.5251 27.8 28.1626 28.1625C27.9751 28.35 27.7375 28.4375 27.5 28.4375Z" fill="currentColor" />
+        </svg>
+
+        <label for="search-input" class="sr-only">Search Wrapst articles</label>
+        <input id="search-input" class="search-input" type="search" placeholder="Search stories, topics, categories..." autocomplete="off" spellcheck="false" autofocus>
+
+        <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>Clear</button>
+        <button type="submit" class="sr-only">Search</button>
+
+        <button id="search-close" class="search-close" type="button" aria-label="Close search">
+            <svg width="24" height="24" viewBox="0 0 30 30" fill="none" aria-hidden="true" focusable="false">
+                <path d="M6.25122 6.25L23.75 23.7488" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M6.25008 23.7488L23.7489 6.25" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </button>
+    </form>
+
+    <div class="search-divider" aria-hidden="true"></div>
+
+    <div class="category-filters search-categories" role="group" aria-label="Filter by category">
+        <button type="button" data-search-category="all" aria-pressed="true">All</button>
+        <button type="button" data-search-category="tech" aria-pressed="false">Tech</button>
+        <button type="button" data-search-category="design" aria-pressed="false">Design</button>
+        <button type="button" data-search-category="science" aria-pressed="false">Science</button>
+        <button type="button" data-search-category="lifestyle" aria-pressed="false">Lifestyle</button>
+    </div>
+
+    <div id="search-results" class="search-results" aria-live="polite"></div>
+
+    <div class="search-footer">
+        <span id="search-status" class="search-status"></span>
+        <span class="search-hint" aria-hidden="true">Esc to close</span>
+    </div>
+</dialog>
