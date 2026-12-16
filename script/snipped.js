@@ -50,6 +50,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     "are-you-really-living-the-life-you-want",
     "the-accidental-art-of-the-wet-floor-sign",
     "what-vibe-coding-reveals-about-software",
+    "the-bridge-that-sinks-into-the-sea",
   ];
 
   window.WRAPST_ARTICLES = articles;
