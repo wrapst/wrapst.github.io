@@ -51,6 +51,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     "the-accidental-art-of-the-wet-floor-sign",
     "what-vibe-coding-reveals-about-software",
     "the-bridge-that-sinks-into-the-sea",
+    "why-fire-hydrants-look-different-around-the-world",
   ];
 
   window.WRAPST_ARTICLES = articles;
