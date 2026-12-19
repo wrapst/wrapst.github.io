@@ -52,6 +52,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     "what-vibe-coding-reveals-about-software",
     "the-bridge-that-sinks-into-the-sea",
     "why-fire-hydrants-look-different-around-the-world",
+    "when-machines-start-proving-theorems",
   ];
 
   window.WRAPST_ARTICLES = articles;
