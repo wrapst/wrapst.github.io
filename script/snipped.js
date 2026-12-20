@@ -53,6 +53,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     "the-bridge-that-sinks-into-the-sea",
     "why-fire-hydrants-look-different-around-the-world",
     "when-machines-start-proving-theorems",
+    "the-seasonal-logic-of-bulking-and-cutting",
   ];
 
   window.WRAPST_ARTICLES = articles;
