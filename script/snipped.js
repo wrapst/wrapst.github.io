@@ -54,6 +54,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     "why-fire-hydrants-look-different-around-the-world",
     "when-machines-start-proving-theorems",
     "the-seasonal-logic-of-bulking-and-cutting",
+    "the-architecture-of-the-exposed-joint",
   ];
 
   window.WRAPST_ARTICLES = articles;
