@@ -55,6 +55,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     "when-machines-start-proving-theorems",
     "the-seasonal-logic-of-bulking-and-cutting",
     "the-architecture-of-the-exposed-joint",
+    "why-cinema-returned-to-film-in-the-age-of-imax",
   ];
 
   window.WRAPST_ARTICLES = articles;
