@@ -57,6 +57,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     "the-architecture-of-the-exposed-joint",
     "why-cinema-returned-to-film-in-the-age-of-imax",
     "catching-a-building-falling-from-space",
+    "the-ceramic-bottle-that-redefined-tequila",
   ];
 
   window.WRAPST_ARTICLES = articles;
