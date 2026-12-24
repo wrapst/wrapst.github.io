@@ -56,6 +56,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     "the-seasonal-logic-of-bulking-and-cutting",
     "the-architecture-of-the-exposed-joint",
     "why-cinema-returned-to-film-in-the-age-of-imax",
+    "catching-a-building-falling-from-space",
   ];
 
   window.WRAPST_ARTICLES = articles;
